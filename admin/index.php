@@ -66,7 +66,7 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
 }
 $config = require __DIR__ . '/../config.php';
 $httpHost = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]);
-$is_admin_host = in_array($httpHost, ['admin.vizite.com', 'admin.vizit-e.com', 'admin.vizite.site', 'admin.vizit-e.site'], true);
+$is_admin_host = str_starts_with($httpHost, 'admin.');
 $basePath = $config['base_path'] ?? '/';
 
 // Kullanıcı bilgilerini tazeleyelim
