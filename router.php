@@ -61,7 +61,14 @@ class Router
 {
     private $routes = [];
     private $prefix = '';
+    private $locked = false;
     private $basePath = __DIR__ . '/pages/'; // Varsayılan base path (mutlak)
+
+    public function lock()
+    {
+        $this->locked = true;
+        return $this;
+    }
 
     // Base path ayarla
     public function setBasePath($path)
@@ -103,6 +110,9 @@ class Router
 
     private function addRoute($method, $pattern, $callback)
     {
+        if ($this->locked) {
+            return;
+        }
         if (is_string($callback)) {
             // String callback'i base path ile birleştir
             $callback = $this->basePath . $callback;
@@ -168,6 +178,7 @@ if ($is_admin_host) {
     $router->prefix('', 'admin/');
     require_once __DIR__ . '/admin/route.php';
     $router->resetPrefix();
+    $router->lock();
 } else {
     // Normal domaindeysek 'admin' prefix'li istekleri yönlendir
     if (isset($_GET['url']) && str_starts_with($_GET['url'], 'admin')) {

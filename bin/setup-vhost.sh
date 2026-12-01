@@ -25,6 +25,7 @@ setup_site() {
     local marker="$4"
     local end_marker="$5"
     local cert_file="${DOCROOT}/.ssl/${domain}.crt"
+    [[ "$domain" == "admin.vizit-e.site" ]] && cert_file="${DOCROOT}/.ssl/vizit-e.site.crt"
 
     [[ -f "$vhost_src" ]] || { echo "HATA: $vhost_src bulunamadi." >&2; exit 1; }
 
@@ -78,6 +79,13 @@ setup_site \
     "# >>> admin.vizite.site (sgk-vizite/admin) >>>" \
     "# <<< admin.vizite.site (sgk-vizite/admin) <<<"
 
+setup_site \
+    "admin.vizit-e.site" \
+    "admin.vizit-e.site" \
+    "${DOCROOT}/.ssl/admin.vizit-e.site-vhost.conf" \
+    "# >>> admin.vizit-e.site (sgk-vizite/admin) >>>" \
+    "# <<< admin.vizit-e.site (sgk-vizite/admin) <<<"
+
 echo "==> Yapilandirma dogrulamasi"
 if ! /opt/lampp/bin/httpd -t 2>&1 | tee /tmp/vizit-e-site-httpd-test.log | grep -q "Syntax OK"; then
     echo "HATA: Apache yapilandirmasi gecersiz:" >&2
@@ -96,3 +104,4 @@ echo
 echo "Kurulum tamamlandi:"
 echo "  - https://vizit-e.site/"
 echo "  - https://admin.vizite.site/"
+echo "  - https://admin.vizit-e.site/"

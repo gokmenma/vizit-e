@@ -2388,3 +2388,7 @@
 06:33:57 - admin.vizite.site - /aktiviteler
 06:34:02 - admin.vizite.site - /paketler
 06:34:03 - admin.vizite.site - /kullanicilar
+21:22:04 - admin.vizit-e.site - /dashboard
+21:22:11 - admin.vizit-e.site - /aktiviteler
+21:22:13 - admin.vizit-e.site - /kullanicilar
+21:22:14 - admin.vizit-e.site - /alt-kullanicilar
