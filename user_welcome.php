@@ -194,7 +194,7 @@ $mail_content  = <<<HTML
                                                             <div>
                                                               <div>
                                                               Merhaba <b>{{kullanici_adi}}</b>, <br><br>
-                            Vizit-e.com ailesine katıldığınız için teşekkür ederiz. Artık sağlık raporlarını, bildirimleri ve onay süreçlerini çok daha hızlı ve zahmetsiz şekilde yönetebilirsiniz. 🚀
+                            Vizit-e.com.tr ailesine katıldığınız için teşekkür ederiz. Artık sağlık raporlarını, bildirimleri ve onay süreçlerini çok daha hızlı ve zahmetsiz şekilde yönetebilirsiniz. 🚀
                             <br><br>
                             <b>Sizi bekleyen avantajlar:</b><br>
                             ✅ Zaman kaybı olmadan otomatik onay<br>
@@ -285,10 +285,10 @@ $mail_content  = <<<HTML
                                                                 <td align="center" bgcolor="#7612FA" role="presentation"
                                                                   style="border:1px solid #470b96;border-radius:12px;background:#7612fa"
                                                                   valign="middle"><a
-                                                                    href="https://vizit-e.com/sign-in"
+                                                                    href="https://vizit-e.com.tr/sign-in"
                                                                     style="background:#7612fa;color:#ffffff;font-family:'Axiforma',Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;line-height:20px;letter-spacing:0.3px;margin:0;text-decoration:none;text-transform:none;padding:15px 10px 14px 10px;display:block;border-radius:12px"
                                                                     target="_blank"
-                                                                    data-saferedirecturl="https://www.google.com/url?q=https://vizit-e.com/sign-in&amp;source=gmail&amp;ust=1757352913834000&amp;usg=AOvVaw0X4Yk1mX4bX">
+                                                                    data-saferedirecturl="https://www.google.com/url?q=https://vizit-e.com.tr/sign-in&amp;source=gmail&amp;ust=1757352913834000&amp;usg=AOvVaw0X4Yk1mX4bX">
                                                                     Panele git
                                                                 </a> </td>
                                                               </tr>

@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && strpos($_SERVER['REQUEST_URI'], 'sis
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && strpos($_SERVER['REQUEST_URI'], 'smtp-test') !== false) {
     header('Content-Type: application/json; charset=utf-8');
     $data = json_decode(file_get_contents('php://input'), true) ?: $_POST;
-    
+
     $test_email = $data['test_email'] ?? '';
     if (empty($test_email) || !filter_var($test_email, FILTER_VALIDATE_EMAIL)) {
         echo json_encode(['status' => 'error', 'message' => 'Lütfen geçerli bir test alıcı e-postası giriniz!']);
@@ -113,7 +113,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && strpos($_SERVER['REQUEST_URI'], 'sm
         $mail->Username = $user;
         $mail->Password = $pass;
         $mail->Port = $port;
-        
+        $mail->Timeout = 15;
+
         if (strtolower($enc) === 'ssl') {
             $mail->SMTPSecure = \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS;
         } else if (strtolower($enc) === 'tls') {
@@ -121,10 +122,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && strpos($_SERVER['REQUEST_URI'], 'sm
         } else {
             $mail->SMTPAuth = false;
         }
-        
+
         $mail->CharSet = 'UTF-8';
         $mail->Encoding = 'base64';
-        
+
         $mail->setFrom($user, $from_name);
         $mail->addAddress($test_email);
         

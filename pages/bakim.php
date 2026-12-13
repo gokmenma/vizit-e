@@ -440,7 +440,7 @@
                     <i data-lucide="refresh-cw" style="width: 14px; height: 14px;"></i>
                     Sayfayı Yenile
                 </button>
-                <a href="mailto:bilgi@vizit-e.com" class="btn btn-outline">
+                <a href="mailto:bilgi@vizit-e.com.tr" class="btn btn-outline">
                     <i data-lucide="mail" style="width: 14px; height: 14px;"></i>
                     Destek Talebi
                 </a>

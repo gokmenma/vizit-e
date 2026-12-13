@@ -263,7 +263,7 @@ try {
                                             <table border="0" cellpadding="0" cellspacing="0" width="100%">
                                                 <tr>
                                                     <td align="center">
-                                                        <a href="http://vizit-e.com/" target="_blank" style="background-color: #8a2be2; color: #FFFFFF !important; padding: 16px 32px; border-radius: 30px; font-weight: bold; font-size: 18px; text-decoration: none; display: inline-block;">Kontrol Paneline Git</a>
+                                                        <a href="http://vizit-e.com.tr/" target="_blank" style="background-color: #8a2be2; color: #FFFFFF !important; padding: 16px 32px; border-radius: 30px; font-weight: bold; font-size: 18px; text-decoration: none; display: inline-block;">Kontrol Paneline Git</a>
                                                     </td>
                                                 </tr>
                                             </table>
@@ -317,7 +317,7 @@ $mailContent = "
 " . $reporter->getHtmlOutput();
 
 if (MailGonderService::gonder(
-    "bilgi@vizit-e.com",
+    "bilgi@vizit-e.com.tr",
     "SGK Gün İçinde Yeni Rapor Bildirim Cron Job Tamamlandı",
     $mailContent
 

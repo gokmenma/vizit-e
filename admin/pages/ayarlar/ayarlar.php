@@ -13,19 +13,19 @@ $ayarModel = new \Models\KullaniciAyarModel();
 
 // Veritabanından mevcut sistem ayarlarını çekiyoruz, yoksa varsayılanlara düşüyoruz
 $site_title = $ayarModel->getSetting('site_title', 0) ?: 'SGK Vizite Rapor Takip Sistemi';
-$admin_email = $ayarModel->getSetting('admin_email', 0) ?: 'admin@vizit-e.com';
+$admin_email = $ayarModel->getSetting('admin_email', 0) ?: 'admin@vizit-e.com.tr';
 $default_language = $ayarModel->getSetting('default_language', 0) ?: 'tr';
 $maintenance_mode = $ayarModel->getSetting('maintenance_mode', 0) ?: '0';
 $kvkk_consent = $ayarModel->getSetting('kvkk_consent', 0) ?: '0';
 
 $smtp_host = $ayarModel->getSetting('smtp_host', 0);
-if (!$smtp_host || $smtp_host === '0') $smtp_host = $_ENV['SMTP_HOST'] ?? 'mail.vizit-e.com';
+if (!$smtp_host || $smtp_host === '0') $smtp_host = $_ENV['SMTP_HOST'] ?? 'mail.vizit-e.com.tr';
 
 $smtp_port = $ayarModel->getSetting('smtp_port', 0);
 if (!$smtp_port || $smtp_port === '0') $smtp_port = $_ENV['SMTP_PORT'] ?? '587';
 
 $smtp_user = $ayarModel->getSetting('smtp_user', 0);
-if (!$smtp_user || $smtp_user === '0') $smtp_user = $_ENV['SMTP_USER'] ?? 'bilgi@vizit-e.com';
+if (!$smtp_user || $smtp_user === '0') $smtp_user = $_ENV['SMTP_USER'] ?? 'bilgi@vizit-e.com.tr';
 
 $smtp_password = $ayarModel->getSetting('smtp_password', 0);
 if (!$smtp_password || $smtp_password === '0') $smtp_password = $_ENV['SMTP_PASSWORD'] ?? '';
@@ -630,8 +630,12 @@ try {
         btn.innerHTML = '<i class="animate-spin mr-1 border-2 border-white border-t-transparent rounded-full w-4 h-4 inline-block"></i> Gönderiliyor...';
         
         // AJAX isteği başlat
+        const smtpAbort = new AbortController();
+        const smtpTimer = setTimeout(() => smtpAbort.abort(), 30000);
+
         fetch('smtp-test', {
             method: 'POST',
+            signal: smtpAbort.signal,
             headers: {
                 'Content-Type': 'application/json',
                 'X-Requested-With': 'XMLHttpRequest'
@@ -648,6 +652,7 @@ try {
         })
         .then(res => res.json())
         .then(data => {
+            clearTimeout(smtpTimer);
             btn.disabled = false;
             btn.innerHTML = originalHtml;
             if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -663,12 +668,14 @@ try {
             }
         })
         .catch(err => {
+            clearTimeout(smtpTimer);
             btn.disabled = false;
             btn.innerHTML = originalHtml;
             if (typeof lucide !== 'undefined') lucide.createIcons();
-            
+
             if (typeof App !== 'undefined' && typeof App.toast === 'function') {
-                App.toast('error', 'Bağlantı Hatası', 'Sunucuya bağlanırken beklenmeyen bir ağ hatası oluştu.');
+                const zamanAsimi = err && err.name === 'AbortError';
+                App.toast('error', 'Bağlantı Hatası', zamanAsimi ? 'SMTP sunucusu zamanında yanıt vermedi. Sunucu, port ve şifreleme ayarlarını kontrol edin.' : 'Sunucuya bağlanırken beklenmeyen bir ağ hatası oluştu.');
             }
         });
     }

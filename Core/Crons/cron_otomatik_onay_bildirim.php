@@ -227,7 +227,7 @@ try {
             }
 
             $icerik .= "</tbody></table>"
-                . "<p>Kontrol paneline gitmek için <a href='http://vizit-e.com'>buraya tıklayın</a>.</p>";
+                . "<p>Kontrol paneline gitmek için <a href='http://vizit-e.com.tr'>buraya tıklayın</a>.</p>";
 
             // --- E-postayı Gönderme ---
             if (MailGonderService::gonder($kullaniciEmail, $konu, $icerik)) {

@@ -1,7 +1,7 @@
 <?php
 // Bu değişkenlerin önceden tanımlandığını varsayıyoruz
 // $user->kullanici_adi = "magokmen";
-// $reset_link = "https://vizit-e.com/reset-password?token=a1b2c3d4e5f6g7h8";
+// $reset_link = "https://vizit-e.com.tr/reset-password?token=a1b2c3d4e5f6g7h8";
 
 $subject = "Şifre Sıfırlama Talimatları";
 

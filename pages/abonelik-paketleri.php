@@ -336,7 +336,7 @@ $referral_code  = $_SESSION["user"]->referral_code ?? null;
                 <h2 class="referral-title">Kişisel Davet Linkin</h2>
                 
                 <div class="referral-box">
-                    <div class="referral-link" id="referralLink">https://vizit-e.com/sign-up/<?php echo $referral_code; ?></div>
+                    <div class="referral-link" id="referralLink">https://vizit-e.com.tr/sign-up/<?php echo $referral_code; ?></div>
                     <button  class="btn btn-primary btn-round copy-btn" onclick="copyLink(this)">
                         <i class="fas fa-copy"></i> Kopyala
               

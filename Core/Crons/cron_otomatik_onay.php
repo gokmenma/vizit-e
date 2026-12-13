@@ -360,10 +360,10 @@ try {
                     . "<td>" . htmlspecialchars($rapor['AD'] . ' ' . $rapor['SOYAD'], ENT_QUOTES, 'UTF-8') . "</td>"
                     . "<td>" . htmlspecialchars(Date::dmY($rapor['POLIKLINIKTAR']) . ' - ' . Date::dmY($rapor['ABITTAR']), ENT_QUOTES, 'UTF-8') . "</td>"
                     . "<td>" . htmlspecialchars($rapor['ONAY_SONUC'], ENT_QUOTES, 'UTF-8') . "</td>"
-                    . "<td><a href='https://www.vizit-e.com/onayli-rapor-goster?rapor_id=" . Security::encrypt($rapor['RAPORTAKIPNO']) . "' target='_blank'>Raporu Görüntüle</a></td>"
+                    . "<td><a href='https://www.vizit-e.com.tr/onayli-rapor-goster?rapor_id=" . Security::encrypt($rapor['RAPORTAKIPNO']) . "' target='_blank'>Raporu Görüntüle</a></td>"
                     . "</tr>";
             }
-            $icerik .= "</tbody></table><p>Detayları kontrol etmek için <a href='http://www.vizit-e.com/'>Kontrol Paneli</a> giriş yapabilirsiniz.</p></body></html>";
+            $icerik .= "</tbody></table><p>Detayları kontrol etmek için <a href='http://www.vizit-e.com.tr/'>Kontrol Paneli</a> giriş yapabilirsiniz.</p></body></html>";
 
 
 
@@ -404,7 +404,7 @@ try {
         }
     }
 
-    MailGonderService::gonder('bilgi@vizit-e.com', 'SGK OTOMATİK ONAY CRON HATASI', 'Otomatik Onay Cron Job çalışırken genel bir hata oluştu: ' . $e->getMessage());
+    MailGonderService::gonder('bilgi@vizit-e.com.tr', 'SGK OTOMATİK ONAY CRON HATASI', 'Otomatik Onay Cron Job çalışırken genel bir hata oluştu: ' . $e->getMessage());
 }
 
 $reporter->log("Cron Job Tamamlandı: " . date('Y-m-d H:i:s') . "\n");
@@ -437,7 +437,7 @@ $mailContent = "
 
 
 if (MailGonderService::gonder(
-    "bilgi@vizit-e.com",
+    "bilgi@vizit-e.com.tr",
     "SGK Otomatik Onay Cron Job Tamamlandı",
     $mailContent
 

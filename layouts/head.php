@@ -47,7 +47,7 @@ Security::checkLogin();
     <!-- <link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime('assets/css/style.css') ?>"> -->
 
     <!-- //Cannocial ekle -->
-    <link rel="canonical" href="https://vizit-e.com" />
+    <link rel="canonical" href="https://vizit-e.com.tr" />
 
 
     <!-- Datatable.js -->
