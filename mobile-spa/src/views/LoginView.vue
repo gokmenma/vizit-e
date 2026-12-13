@@ -129,17 +129,21 @@ async function submit() {
         </div>
       </label>
 
-      <div class="auth-row">
+      <div class="auth-options">
         <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ds-muted);">
           <ShieldCheck :size="15" style="color:#10b981;" /> 256-bit Şifreli Oturum
         </span>
-        <button type="button" class="text-link" @click="handleForgotPassword">Şifremi unuttum?</button>
+        <a href="#/giris" @click.prevent="handleForgotPassword">Şifremi unuttum?</a>
       </div>
 
-      <button type="submit" class="primary-btn" :disabled="busy || !username || !password">
+      <button type="submit" class="login-button" :disabled="busy || !username || !password">
         <span>{{ busy ? 'Doğrulanıyor...' : 'Giriş Yap' }}</span>
-        <ArrowRight :size="18" />
+        <ArrowRight :size="19" />
       </button>
+
+      <p class="auth-help">
+        <ShieldCheck :size="14" /> Bilgileriniz güvenli bağlantıyla korunur.
+      </p>
     </form>
   </section>
 </template>
