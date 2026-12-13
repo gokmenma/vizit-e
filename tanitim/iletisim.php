@@ -81,11 +81,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <div class="flex items-start gap-3.5">
                         <div class="w-10 h-10 rounded-xl bg-zinc-100 text-zinc-700 flex items-center justify-center shrink-0">
-                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            <i data-lucide="phone" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Adres</div>
-                            <div class="text-sm font-semibold text-zinc-900"><?= e($contact['address'] ?? '') ?></div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Telefon</div>
+                            <a href="tel:<?= e($contact['tel'] ?? '+905079432723') ?>" class="text-sm font-bold text-zinc-950 hover:text-brand-600"><?= e($contact['phone'] ?? '0507 943 27 23') ?></a>
                         </div>
                     </div>
                 </div>

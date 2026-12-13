@@ -182,6 +182,7 @@ HTML;
             ],
             'contactPoint' => [
                 '@type' => 'ContactPoint',
+                'telephone' => $contact['tel'] ?? '+905079432723',
                 'email' => $contact['email'] ?? 'destek@vizit-e.com.tr',
                 'contactType' => 'customer support',
                 'areaServed' => 'TR',

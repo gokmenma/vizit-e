@@ -36,10 +36,10 @@ return [
     'site_url' => rtrim((string) ($_ENV['TANITIM_URL'] ?? $defaultSiteUrl), '/'),
     'app_url' => rtrim((string) ($_ENV['TANITIM_APP_URL'] ?? $_ENV['APP_URL'] ?? $defaultAppUrl), '/'),
     'contact' => [
-        'phone' => '+90 (850) 000 00 00',
+        'phone' => '0507 943 27 23',
+        'tel' => '+905079432723',
         'email' => 'destek@vizit-e.com.tr',
         'kep' => 'vizite@hs01.kep.tr',
-        'address' => 'Teknopark / İstanbul, Türkiye',
         'working_hours' => 'Hafta içi 09:00 - 18:00',
     ],
     'geo' => [

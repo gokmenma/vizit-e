@@ -188,6 +188,8 @@ App.initCustomSelects = (container = document) => {
 };
 
 // Flatpickr DatePickers
+let flatpickrIgnoreOutsideClickUntil = 0;
+
 App.initDatePickers = (container = document) => {
     if (typeof flatpickr === 'undefined') return;
 
@@ -233,9 +235,18 @@ App.initDatePickers = (container = document) => {
             altFormat: 'd.m.Y',
             allowInput: true,
             static: !usePopover,
+            appendTo: dialog || undefined,
             onReady: (selectedDates, dateStr, instance) => {
                 if (usePopover) {
                     instance.calendarContainer.setAttribute('popover', 'manual');
+                    instance.calendarContainer.addEventListener('mousedown', (e) => {
+                        e.stopPropagation();
+                        flatpickrIgnoreOutsideClickUntil = Date.now() + 300;
+                    });
+                    instance.calendarContainer.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        flatpickrIgnoreOutsideClickUntil = Date.now() + 300;
+                    });
                 }
             },
             onOpen: (selectedDates, dateStr, instance) => {
@@ -251,6 +262,7 @@ App.initDatePickers = (container = document) => {
             },
             onClose: (selectedDates, dateStr, instance) => {
                 const cal = instance.calendarContainer;
+                flatpickrIgnoreOutsideClickUntil = Date.now() + 300;
                 if (usePopover && cal.matches(':popover-open')) {
                     try { cal.hidePopover(); } catch (e) {}
                 }
@@ -268,10 +280,18 @@ App.initDatePickers = (container = document) => {
 // Global Dialog Close on Outside Click
 let dialogMouseDown = null;
 document.addEventListener('mousedown', (e) => {
+    if (Date.now() < flatpickrIgnoreOutsideClickUntil || (e.target.closest && e.target.closest('.flatpickr-calendar'))) {
+        dialogMouseDown = null;
+        return;
+    }
     dialogMouseDown = e.target;
 });
 
 document.addEventListener('click', (e) => {
+    if (Date.now() < flatpickrIgnoreOutsideClickUntil || (e.target.closest && e.target.closest('.flatpickr-calendar'))) {
+        dialogMouseDown = null;
+        return;
+    }
     if (e.target.tagName === 'DIALOG' && e.target === dialogMouseDown) {
         const rect = e.target.getBoundingClientRect();
         if (

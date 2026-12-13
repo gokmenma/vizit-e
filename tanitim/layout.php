@@ -10,9 +10,9 @@ if (!defined('TANITIM_BOOTSTRAP')) {
 use App\Tanitim\ViziteSeo;
 
 $contact = $tanitimConfig['contact'] ?? [];
-$phone = $contact['phone'] ?? '';
+$phone = $contact['phone'] ?? '0507 943 27 23';
+$tel = $contact['tel'] ?? '+905079432723';
 $email = $contact['email'] ?? 'destek@vizit-e.com.tr';
-$address = $contact['address'] ?? 'İstanbul, Türkiye';
 ?>
 <!DOCTYPE html>
 <html lang="tr" class="scroll-smooth w-full max-w-full">
@@ -256,8 +256,8 @@ $address = $contact['address'] ?? 'İstanbul, Türkiye';
                             <a href="mailto:<?= e($email) ?>" class="hover:text-white transition-colors"><?= e($email) ?></a>
                         </li>
                         <li class="flex items-start gap-2">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                            <span><?= e($address) ?></span>
+                            <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <a href="tel:<?= e($tel) ?>" class="hover:text-white transition-colors"><?= e($phone) ?></a>
                         </li>
                         <li class="pt-2">
                             <a href="<?= e(tanitim_url('iletisim')) ?>" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-zinc-900 border border-zinc-800 hover:border-zinc-700 px-3.5 py-2 rounded-lg transition-colors">
