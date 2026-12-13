@@ -72,7 +72,7 @@
 .m-form--sections { gap: 14px; }
 .m-section { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--ds-border-subtle); border-radius: 16px; background: var(--ds-surface); }
 .m-section__title { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-muted); }
-.m-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.m-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .m-form__footer { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding: 10px 0 2px; background: var(--ds-surface); }
 
 .m-card--rel { position: relative; cursor: pointer; }

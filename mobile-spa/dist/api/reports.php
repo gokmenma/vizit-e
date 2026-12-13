@@ -27,7 +27,8 @@ try {
             $tarih = new DateTime($tarihStr);
             $sgkClient = new SgkViziteService();
             $raporModel = new RaporModel();
-            $rows = $sgkClient->bekleyenRaporlariGetir($tarih, $raporModel);
+            $result = $sgkClient->bekleyenRaporlariGetir($tarih, $raporModel);
+            $rows = is_array($result['raporlar'] ?? null) ? $result['raporlar'] : [];
 
             $items = [];
             foreach ($rows as $row) {
