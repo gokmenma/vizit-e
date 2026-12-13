@@ -4,6 +4,7 @@
 
 $router->get('sign-in', 'login.php')
     ->post('sign-in', 'login.php')
+    ->get('', 'pages/dashboard.php')
     ->get('index', 'index.php')
     ->get('dashboard', 'pages/dashboard.php')
     ->get('kullanicilar', 'pages/kullanicilar/kullanicilar.php')

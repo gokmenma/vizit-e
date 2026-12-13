@@ -2415,3 +2415,7 @@
 07:47:35 - admin.vizit-e.site - /ayarlar
 07:47:50 - admin.vizit-e.site - /smtp-test
 07:48:01 - admin.vizit-e.site - /ayarlar-guncelle
+08:29:54 - admin.vizit-e.site - /
+08:30:27 - admin.vizit-e.site - /satinalmalar
+08:30:48 - admin.vizit-e.site - /
+08:31:25 - admin.vizit-e.site - /dashboard

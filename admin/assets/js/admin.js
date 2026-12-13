@@ -266,6 +266,7 @@ App.loadPage = async (rawRoute, pushState = true) => {
     }
 
     const route = normalizeRoute(rawRoute);
+    const fetchUrl = (!rawRoute || rawRoute === '/' || rawRoute === 'index' || rawRoute === 'index.php') ? route : rawRoute;
     
     // Show Modern Top Loading Progress Bar
     App.startLoadingBar();
@@ -273,7 +274,7 @@ App.loadPage = async (rawRoute, pushState = true) => {
     appContent.style.opacity = '0.5';
     
     try {
-        const response = await fetch(rawRoute, {
+        const response = await fetch(fetchUrl, {
             headers: { 'X-Requested-With': 'XMLHttpRequest' }
         });
         
@@ -390,6 +391,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const absoluteBase = baseElement ? new URL(baseElement.href).pathname : '/admin/';
     const pathName = window.location.pathname;
     let initialRoute = pathName.replace(absoluteBase, '').replace(/^\/+|\/+$/g, '');
+    if (!initialRoute || initialRoute === 'index' || initialRoute === 'index.php') {
+        initialRoute = 'dashboard';
+    }
     
     const isPreRendered = appContent.children.length > 0 && !appContent.querySelector('.spinner');
 

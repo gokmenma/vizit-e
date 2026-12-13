@@ -262,9 +262,13 @@ App.initDatePickers = (container = document) => {
             },
             onClose: (selectedDates, dateStr, instance) => {
                 const cal = instance.calendarContainer;
-                flatpickrIgnoreOutsideClickUntil = Date.now() + 300;
+                flatpickrIgnoreOutsideClickUntil = Date.now() + 500;
                 if (usePopover && cal.matches(':popover-open')) {
-                    try { cal.hidePopover(); } catch (e) {}
+                    setTimeout(() => {
+                        if (!instance.isOpen && cal.matches(':popover-open')) {
+                            try { cal.hidePopover(); } catch (e) {}
+                        }
+                    }, 120);
                 }
             }
         });
@@ -281,11 +285,12 @@ App.initDatePickers = (container = document) => {
 let dialogMouseDown = null;
 document.addEventListener('mousedown', (e) => {
     if (Date.now() < flatpickrIgnoreOutsideClickUntil || (e.target.closest && e.target.closest('.flatpickr-calendar'))) {
+        flatpickrIgnoreOutsideClickUntil = Date.now() + 500;
         dialogMouseDown = null;
         return;
     }
     dialogMouseDown = e.target;
-});
+}, true);
 
 document.addEventListener('click', (e) => {
     if (Date.now() < flatpickrIgnoreOutsideClickUntil || (e.target.closest && e.target.closest('.flatpickr-calendar'))) {
