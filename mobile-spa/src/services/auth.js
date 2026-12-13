@@ -54,6 +54,8 @@ export const auth = {
     if (state.ready && !force) return state
     try {
       applySession(await request('session'))
+    } catch {
+      this.expire()
     } finally {
       state.ready = true
     }

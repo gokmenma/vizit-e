@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e1424" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Vizit-e" />
+    <title>Vizit-e Mobil</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/pwa-icons/icon-192.png?v=1" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      #app-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #090d18;
+        color: #f8fafc;
+        font-family: 'Roboto Condensed', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        overflow: hidden;
+        transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
+      }
+      #app-splash.is-hiding {
+        opacity: 0;
+        transform: scale(1.06);
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .splash-stage-3d {
+        position: relative;
+        width: 156px;
+        height: 156px;
+        display: grid;
+        place-items: center;
+        perspective: 900px;
+        opacity: 0;
+        animation: splash-stage-entry 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .splash-glow {
+        position: absolute;
+        inset: -24px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(215, 14, 29, 0.38) 0%, rgba(255, 255, 255, 0.12) 48%, transparent 72%);
+        filter: blur(14px);
+        animation: splash-glow-pulse 2.6s ease-in-out infinite alternate;
+      }
+      .splash-orbit {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.14);
+        border-top-color: #d70e1d;
+        border-right-color: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 0 20px rgba(215, 14, 29, 0.28);
+        animation: splash-orbit-spin 3.2s linear infinite;
+      }
+      .splash-orbit--inner {
+        inset: 12px;
+        border: 1px dashed rgba(215, 14, 29, 0.42);
+        border-bottom-color: #ffffff;
+        animation: splash-orbit-spin-rev 4.4s linear infinite;
+      }
+      .splash-logo-card-3d {
+        position: relative;
+        width: 126px;
+        height: 126px;
+        border-radius: 50%;
+        transform-style: preserve-3d;
+        background: #ffffff;
+        box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+        opacity: 0;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        box-sizing: border-box;
+        animation: splash-logo-entry 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards, splash-logo-3d-motion 3.4s 0.75s ease-in-out infinite alternate;
+      }
+      .splash-logo-card-3d img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .splash-meta {
+        margin-top: 26px;
+        text-align: center;
+        opacity: 0;
+        animation: splash-meta-fade 0.7s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .splash-kicker {
+        display: block;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.24em;
+        color: #ef4444;
+        text-transform: uppercase;
+      }
+      .splash-title {
+        display: block;
+        margin-top: 5px;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+      .splash-loader {
+        margin-top: 24px;
+        width: 120px;
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+      .splash-loader__bar {
+        width: 45%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #d70e1d, #ffffff);
+        animation: splash-bar 1.2s ease-in-out infinite;
+      }
+      @keyframes splash-stage-entry { from { opacity: 0; transform: scale(0.88); } to { opacity: 1; transform: scale(1); } }
+      @keyframes splash-glow-pulse { from { opacity: 0.5; transform: scale(0.95); } to { opacity: 0.9; transform: scale(1.06); } }
+      @keyframes splash-orbit-spin { to { transform: rotate(360deg); } }
+      @keyframes splash-orbit-spin-rev { to { transform: rotate(-360deg); } }
+      @keyframes splash-logo-entry { from { opacity: 0; transform: translateY(14px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes splash-logo-3d-motion { 0% { transform: rotateX(4deg) rotateY(-6deg); } 100% { transform: rotateX(-4deg) rotateY(6deg); } }
+      @keyframes splash-meta-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes splash-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+    </style>
+    <script type="module" crossorigin src="/assets/index-DPfxcOFG.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BE8tvw31.css">
+  </head>
+  <body>
+    <div id="app-splash" aria-hidden="true">
+      <div class="splash-stage-3d">
+        <div class="splash-glow"></div>
+        <div class="splash-orbit"></div>
+        <div class="splash-orbit splash-orbit--inner"></div>
+        <div class="splash-logo-card-3d">
+          <img src="/pwa-icons/icon-192.png?v=1" alt="Vizit-e" />
+        </div>
+      </div>
+      <div class="splash-meta">
+        <span class="splash-kicker">SGK VİZİTE MOBİL PORTALI</span>
+        <span class="splash-title">Vizit-e</span>
+      </div>
+      <div class="splash-loader"><div class="splash-loader__bar"></div></div>
+    </div>
+    <div id="app"></div>
+  </body>
+</html>
