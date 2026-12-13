@@ -190,19 +190,78 @@ App.initCustomSelects = (container = document) => {
 // Flatpickr DatePickers
 App.initDatePickers = (container = document) => {
     if (typeof flatpickr === 'undefined') return;
-    
+
+    const positionPopoverCalendar = (instance) => {
+        const cal = instance.calendarContainer;
+        const target = instance.altInput || instance.input;
+        if (!cal || !target) return;
+
+        const rect = target.getBoundingClientRect();
+        const calHeight = cal.offsetHeight || 310;
+        const calWidth = cal.offsetWidth || 280;
+
+        let top = rect.bottom + 4;
+        if (top + calHeight > window.innerHeight - 8 && rect.top - calHeight - 4 > 8) {
+            top = rect.top - calHeight - 4;
+        }
+
+        let left = rect.left;
+        if (left + calWidth > window.innerWidth - 8) {
+            left = Math.max(8, window.innerWidth - calWidth - 8);
+        }
+
+        cal.style.position = 'fixed';
+        cal.style.inset = 'auto';
+        cal.style.margin = '0';
+        cal.style.right = 'auto';
+        cal.style.bottom = 'auto';
+        cal.style.top = top + 'px';
+        cal.style.left = left + 'px';
+        cal.style.zIndex = '10001';
+    };
+
     container.querySelectorAll('input[type="date"], .datepicker').forEach(el => {
-        flatpickr(el, {
+        if (el._flatpickr) return;
+
+        const dialog = el.closest('dialog');
+        const usePopover = Boolean(dialog && HTMLElement.prototype.showPopover);
+
+        const fp = flatpickr(el, {
             locale: 'tr',
             dateFormat: 'Y-m-d',
             altInput: true,
             altFormat: 'd.m.Y',
             allowInput: true,
-            static: true,
+            static: !usePopover,
+            onReady: (selectedDates, dateStr, instance) => {
+                if (usePopover) {
+                    instance.calendarContainer.setAttribute('popover', 'manual');
+                }
+            },
             onOpen: (selectedDates, dateStr, instance) => {
-                instance.calendarContainer.style.zIndex = "10001";
+                const cal = instance.calendarContainer;
+                if (usePopover) {
+                    if (!cal.matches(':popover-open')) {
+                        try { cal.showPopover(); } catch (e) {}
+                    }
+                    positionPopoverCalendar(instance);
+                } else {
+                    cal.style.zIndex = '10001';
+                }
+            },
+            onClose: (selectedDates, dateStr, instance) => {
+                const cal = instance.calendarContainer;
+                if (usePopover && cal.matches(':popover-open')) {
+                    try { cal.hidePopover(); } catch (e) {}
+                }
             }
         });
+
+        if (dialog && fp) {
+            dialog.addEventListener('close', () => {
+                if (fp.isOpen) fp.close();
+            });
+        }
     });
 };
 

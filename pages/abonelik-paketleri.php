@@ -336,7 +336,8 @@ $referral_code  = $_SESSION["user"]->referral_code ?? null;
                 <h2 class="referral-title">Kişisel Davet Linkin</h2>
                 
                 <div class="referral-box">
-                    <div class="referral-link" id="referralLink">https://vizit-e.com.tr/sign-up/<?php echo $referral_code; ?></div>
+                    <?php $appRefBase = rtrim((string) ($_ENV['APP_URL'] ?? 'https://app.vizit-e.com.tr'), '/'); ?>
+                    <div class="referral-link" id="referralLink"><?php echo htmlspecialchars($appRefBase, ENT_QUOTES, 'UTF-8'); ?>/sign-up/<?php echo htmlspecialchars((string) $referral_code, ENT_QUOTES, 'UTF-8'); ?></div>
                     <button  class="btn btn-primary btn-round copy-btn" onclick="copyLink(this)">
                         <i class="fas fa-copy"></i> Kopyala
               

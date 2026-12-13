@@ -226,8 +226,9 @@ try {
                     $icerik .= "</tr>";
             }
 
+            $appUrl = htmlspecialchars(rtrim((string) ($_ENV['APP_URL'] ?? 'https://app.vizit-e.com.tr'), '/'), ENT_QUOTES, 'UTF-8');
             $icerik .= "</tbody></table>"
-                . "<p>Kontrol paneline gitmek için <a href='http://vizit-e.com.tr'>buraya tıklayın</a>.</p>";
+                . "<p>Kontrol paneline gitmek için <a href='{$appUrl}'>buraya tıklayın</a>.</p>";
 
             // --- E-postayı Gönderme ---
             if (MailGonderService::gonder($kullaniciEmail, $konu, $icerik)) {

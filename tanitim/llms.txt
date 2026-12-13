@@ -1,0 +1,29 @@
+# Vizit-e — SGK E-Vizite ve İş Göremezlik Rapor Yönetim Platformu
+
+> Vizit-e; Serbest Muhasebeci Mali Müşavirler (SMMM), insan kaynakları ekipleri ve çok şubeli işletmeler için geliştirilmiş, SGK E-Vizite web servisleriyle tam uyumlu bulut tabanlı rapor onay ve iş kazası takip otomasyonudur.
+
+## Temel Bağlantılar
+- Tanıtım Ana Sayfası: https://vizit-e.com.tr/
+- Uygulama Giriş Paneli: https://app.vizit-e.com.tr/sign-in
+- 15 Günlük Ücretsiz Deneme Kaydı: https://app.vizit-e.com.tr/sign-up
+- Özellikler ve Modüller: https://vizit-e.com.tr/ozellikler
+- İletişim ve Kurumsal Demo: https://vizit-e.com.tr/iletisim
+
+## Öne Çıkan Modüller
+- **Onay Bekleyen Raporlar**: Tüm mükellef veya şubelere ait SGK istirahat raporlarının tek ekrandan otomatik sorgulanması ve yasal süre takibi.
+- **Hızlı & Toplu Rapor Onaylama**: Çalıştı/çalışmadı bildirimlerinin tek tıkla SGK sistemine iletilmesi.
+- **İş Kazası Bildirimleri**: 3 iş günü yasal süresi kritik olan iş kazası bildirimlerinin web servis üzerinden hatasız gönderimi.
+- **Mahsuplaşma İşlemleri**: SGK iş göremezlik ödenekleri ile personel maaş mahsuplaşma kayıtlarının yönetimi.
+- **Manuel Rapor Bildirimi & Arşiv**: Kağıt/özel raporların işlenmesi, iptal edilen ve arşivlenen raporların takibi.
+- **Çoklu İşyeri ve Alt Kullanıcı**: Excel şablonu ile toplu işyeri aktarımı ve rol/firma bazlı alt kullanıcı yetkilendirmesi.
+
+## Abonelik Paketleri (TRY / 30 Gün)
+- **15 Günlük Deneme Paketi**: 0 TL (2 Firma, tüm web servisler, kredi kartı gerekmez)
+- **Başlangıç Paketi**: 250 TL (5 Firma Hakkı, 3 Alt Kullanıcı)
+- **Standart Paketi**: 500 TL (10 Firma Hakkı, 3 Alt Kullanıcı)
+- **Full Paket**: 750 TL (25 Firma Hakkı, 3 Alt Kullanıcı)
+- **Müşavir Paketi**: 1.000 TL (100 Firma Hakkı, 3 Alt Kullanıcı)
+
+## Güvenlik & Uyumluluk
+- Hassas veriler ve SGK erişim anahtarları AES-256 ile şifrelenir.
+- 6698 sayılı KVKK mevzuatına tam uyumludur.

@@ -1,0 +1,19 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Sitemap ve Robots
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^robots\.txt$ robots.txt [L]
+
+# Eğer URL başında tanitim/ varsa soy
+RewriteRule ^tanitim$ index.php [L,QSA]
+RewriteRule ^tanitim/(.*)$ index.php?url=$1 [L,QSA]
+
+# Var olan dosya ve dizinler doğrudan servis edilir
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Kalan tüm istekler bootstrap üzerinden yönetilir
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]

@@ -47,7 +47,8 @@ Security::checkLogin();
     <!-- <link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime('assets/css/style.css') ?>"> -->
 
     <!-- //Cannocial ekle -->
-    <link rel="canonical" href="https://vizit-e.com.tr" />
+    <?php $appCanonicalBase = rtrim((string) ($_ENV['APP_URL'] ?? 'https://app.vizit-e.com.tr'), '/'); ?>
+    <link rel="canonical" href="<?php echo htmlspecialchars($appCanonicalBase, ENT_QUOTES, 'UTF-8'); ?>" />
 
 
     <!-- Datatable.js -->

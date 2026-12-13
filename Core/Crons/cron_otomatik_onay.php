@@ -352,6 +352,7 @@ try {
                      <tbody>";
 
 
+            $appUrl = htmlspecialchars(rtrim((string) ($_ENV['APP_URL'] ?? 'https://app.vizit-e.com.tr'), '/'), ENT_QUOTES, 'UTF-8');
             foreach ($raporListesi as $rapor) {
                 $style = ($rapor['ONAY_SONUC'] !== 'Başarılı') ? "style='background-color: #f8d7da;'" : "";
                 $icerik .= "<tr {$style}>"
@@ -360,10 +361,10 @@ try {
                     . "<td>" . htmlspecialchars($rapor['AD'] . ' ' . $rapor['SOYAD'], ENT_QUOTES, 'UTF-8') . "</td>"
                     . "<td>" . htmlspecialchars(Date::dmY($rapor['POLIKLINIKTAR']) . ' - ' . Date::dmY($rapor['ABITTAR']), ENT_QUOTES, 'UTF-8') . "</td>"
                     . "<td>" . htmlspecialchars($rapor['ONAY_SONUC'], ENT_QUOTES, 'UTF-8') . "</td>"
-                    . "<td><a href='https://www.vizit-e.com.tr/onayli-rapor-goster?rapor_id=" . Security::encrypt($rapor['RAPORTAKIPNO']) . "' target='_blank'>Raporu Görüntüle</a></td>"
+                    . "<td><a href='{$appUrl}/onayli-rapor-goster?rapor_id=" . Security::encrypt($rapor['RAPORTAKIPNO']) . "' target='_blank'>Raporu Görüntüle</a></td>"
                     . "</tr>";
             }
-            $icerik .= "</tbody></table><p>Detayları kontrol etmek için <a href='http://www.vizit-e.com.tr/'>Kontrol Paneli</a> giriş yapabilirsiniz.</p></body></html>";
+            $icerik .= "</tbody></table><p>Detayları kontrol etmek için <a href='{$appUrl}/'>Kontrol Paneli</a> giriş yapabilirsiniz.</p></body></html>";
 
 
 

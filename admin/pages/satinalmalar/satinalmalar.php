@@ -135,7 +135,15 @@ dialog::backdrop {
                         </td>
                         <td style="font-weight: 700; color: var(--foreground);">₺<?php echo number_format($row->fiyat ?? 0, 0); ?></td>
                         <td>
-                            <?php if ($row->durum == 'aktif'): ?>
+                            <?php
+                            $isExpired = !empty($row->bitis_tarihi) && strtotime($row->bitis_tarihi) < strtotime(date('Y-m-d'));
+                            ?>
+                            <?php if ($row->durum == 'aktif' && $isExpired): ?>
+                                <span class="badge" style="background: #fef2f2; color: #b91c1c; border: 1px solid #fee2e2; display: inline-flex; align-items: center; gap: 0.375rem;">
+                                    <span style="width: 6px; height: 6px; border-radius: 50%; background: #ef4444;"></span>
+                                    Süresi Doldu
+                                </span>
+                            <?php elseif ($row->durum == 'aktif'): ?>
                                 <span class="badge badge-success" style="background: #f0fdf4; color: #15803d; border: 1px solid #dcfce7; display: inline-flex; align-items: center; gap: 0.375rem;">
                                     <span style="width: 6px; height: 6px; border-radius: 50%; background: #22c55e;"></span>
                                     Aktif
