@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { Archive, CheckCircle2, Clock, Search, UserX } from '@lucide/vue'
+import { Archive, Calendar, CheckCircle2, Clock, Search, UserX } from '@lucide/vue'
 import TopBar from '../components/TopBar.vue'
 import ManageSheet from '../components/ManageSheet.vue'
 import { apiGet, apiPost } from '../services/api.js'
@@ -36,6 +36,17 @@ function openDetail(item) {
   selected.value = item
   nitelikDurumu.value = '1'
   raporBitisTarihi.value = normalizeDateInput(item.ise_baslama || item.bitis || tarih.value)
+}
+
+function formatDisplayDate(val) {
+  if (!val) return 'Belirtilmemiş'
+  const s = String(val).trim().slice(0, 10)
+  if (!s || s === '0001-01-01' || s === '0000-00-00') return 'Belirtilmemiş'
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    const [y, m, d] = s.split('-')
+    return `${d}.${m}.${y}`
+  }
+  return s
 }
 
 function normalizeDateInput(val) {
@@ -146,14 +157,33 @@ onMounted(load)
 
       <ul v-else class="m-list">
         <li v-for="item in items" :key="item.medula_id">
-          <button type="button" class="m-row" @click="openDetail(item)">
-            <span class="m-avatar"><Clock :size="18" /></span>
-            <span class="m-row__text">
-              <strong>{{ item.name }}</strong>
-              <small>{{ item.tc_masked }} · {{ item.vaka_adi || 'Hastalık' }} · Takip: {{ item.takip_no }}</small>
-              <small v-if="item.baslangic">{{ item.baslangic }} → {{ item.bitis }}</small>
-            </span>
-            <span class="m-badge m-tone-amber">Bekliyor</span>
+          <button type="button" class="m-card rep-card" @click="openDetail(item)">
+            <div class="m-card__top">
+              <div class="m-card__id">
+                <span class="m-avatar" :style="{ background: item.can_approve ? '#d97706' : '#1f2a44' }">
+                  <Clock :size="18" />
+                </span>
+                <div>
+                  <strong>{{ item.name }}</strong>
+                  <small>{{ item.tc_masked }} · {{ item.vaka_adi || 'Hastalık' }} · Takip: {{ item.takip_no }}</small>
+                </div>
+              </div>
+              <span class="m-badge" :class="item.can_approve ? 'm-tone-emerald' : 'm-tone-blue'">
+                {{ item.can_approve ? 'Onaya Hazır' : 'Süresi Dolmadı' }}
+              </span>
+            </div>
+
+            <div class="rep-dates" :class="{ 'is-ready': item.can_approve }">
+              <div class="rep-date-col">
+                <span>Başlangıç</span>
+                <strong><Calendar :size="13" /> {{ formatDisplayDate(item.baslangic) }}</strong>
+              </div>
+              <span class="rep-date-arrow">→</span>
+              <div class="rep-date-col">
+                <span>Bitiş</span>
+                <strong><Calendar :size="13" /> {{ formatDisplayDate(item.bitis) }}</strong>
+              </div>
+            </div>
           </button>
         </li>
       </ul>
@@ -167,12 +197,17 @@ onMounted(load)
           <div class="detail-row"><span>Medula ID</span><strong>{{ selected.medula_id }}</strong></div>
           <div class="detail-row"><span>Takip / Sıra</span><strong>{{ selected.takip_no }} / {{ selected.sira_no }}</strong></div>
           <div class="detail-row"><span>Vaka Türü</span><strong>{{ selected.vaka_adi || 'Hastalık' }}</strong></div>
-          <div class="detail-row"><span>Rapor Tarihleri</span><strong>{{ selected.baslangic }} - {{ selected.bitis }}</strong></div>
+          <div class="detail-row"><span>Başlangıç</span><strong>{{ formatDisplayDate(selected.baslangic) }}</strong></div>
+          <div class="detail-row"><span>Bitiş</span><strong>{{ formatDisplayDate(selected.bitis) }}</strong></div>
+        </div>
+
+        <div v-if="!selected.can_approve" class="m-notice">
+          <span>Rapor bitiş tarihi henüz gelmediği, bugün bittiği veya belirsiz olduğu için onaylanamaz.</span>
         </div>
 
         <label class="m-field">
           <span>Çalışma Durumu (Nitelik)</span>
-          <select v-model="nitelikDurumu">
+          <select v-model="nitelikDurumu" :disabled="!selected.can_approve">
             <option value="1">1 - İstirahat Süresince Çalışmamıştır</option>
             <option value="2">2 - İstirahat Süresince Çalışmıştır</option>
           </select>
@@ -180,10 +215,10 @@ onMounted(load)
 
         <label class="m-field">
           <span>İşe Başlama / Bitiş Tarihi</span>
-          <input v-model="raporBitisTarihi" type="date" />
+          <input v-model="raporBitisTarihi" type="date" :disabled="!selected.can_approve" />
         </label>
 
-        <button type="button" class="m-btn m-btn--primary" :disabled="busy" @click="approve">
+        <button type="button" class="m-btn m-btn--primary" :disabled="busy || !selected.can_approve" @click="approve">
           <CheckCircle2 :size="18" />
           <span>{{ busy ? 'Onaylanıyor...' : 'Raporu Onayla' }}</span>
         </button>
@@ -200,3 +235,40 @@ onMounted(load)
     </ManageSheet>
   </div>
 </template>
+
+<style scoped>
+.rep-card { gap: 10px; padding: 14px; cursor: pointer; }
+.rep-card:active { transform: scale(.988); }
+.rep-dates {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--ds-surface-subtle);
+}
+.rep-dates.is-ready {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+.rep-date-col { display: grid; gap: 2px; }
+.rep-date-col span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+.rep-date-col strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-ink);
+}
+.rep-dates.is-ready .rep-date-col strong { color: #065f46; }
+.rep-date-arrow { font-size: 14px; font-weight: 800; color: var(--ds-muted); }
+</style>

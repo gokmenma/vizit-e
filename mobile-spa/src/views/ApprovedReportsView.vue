@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { ClipboardCheck, Search, XCircle } from '@lucide/vue'
+import { Calendar, ClipboardCheck, Search, XCircle } from '@lucide/vue'
 import TopBar from '../components/TopBar.vue'
 import ManageSheet from '../components/ManageSheet.vue'
 import ConfirmDialog from '../components/ConfirmDialog.vue'
@@ -21,6 +21,17 @@ const end = ref(today.toISOString().slice(0, 10))
 const selected = ref(null)
 const confirmCancel = ref(false)
 const busy = ref(false)
+
+function formatDisplayDate(val) {
+  if (!val) return 'Belirtilmemiş'
+  const s = String(val).trim().slice(0, 10)
+  if (!s || s === '0001-01-01' || s === '0000-00-00') return 'Belirtilmemiş'
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    const [y, m, d] = s.split('-')
+    return `${d}.${m}.${y}`
+  }
+  return s
+}
 
 async function load() {
   loading.value = true
@@ -96,14 +107,29 @@ onMounted(load)
 
       <ul v-else class="m-list">
         <li v-for="item in items" :key="item.id">
-          <button type="button" class="m-row" @click="selected = item">
-            <span class="m-avatar" style="background:#059669;"><ClipboardCheck :size="18" /></span>
-            <span class="m-row__text">
-              <strong>{{ item.name }}</strong>
-              <small>{{ item.tc_masked }} · {{ item.vaka_adi || 'Hastalık' }} · {{ item.days }} gün</small>
-              <small>Takip: {{ item.takip_no }} · {{ item.baslangic }} → {{ item.bitis }}</small>
-            </span>
-            <span class="m-badge m-tone-emerald">Onaylı</span>
+          <button type="button" class="m-card rep-card" @click="selected = item">
+            <div class="m-card__top">
+              <div class="m-card__id">
+                <span class="m-avatar" style="background:#059669;"><ClipboardCheck :size="18" /></span>
+                <div>
+                  <strong>{{ item.name }}</strong>
+                  <small>{{ item.tc_masked }} · {{ item.vaka_adi || 'Hastalık' }} · {{ item.days }} gün</small>
+                </div>
+              </div>
+              <span class="m-badge m-tone-emerald">Onaylı</span>
+            </div>
+
+            <div class="rep-dates">
+              <div class="rep-date-col">
+                <span>Başlangıç</span>
+                <strong><Calendar :size="13" /> {{ formatDisplayDate(item.baslangic) }}</strong>
+              </div>
+              <span class="rep-date-arrow">→</span>
+              <div class="rep-date-col">
+                <span>Bitiş</span>
+                <strong><Calendar :size="13" /> {{ formatDisplayDate(item.bitis) }}</strong>
+              </div>
+            </div>
           </button>
         </li>
       </ul>
@@ -141,3 +167,35 @@ onMounted(load)
     />
   </div>
 </template>
+
+<style scoped>
+.rep-card { gap: 10px; padding: 14px; cursor: pointer; }
+.rep-card:active { transform: scale(.988); }
+.rep-dates {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--ds-surface-subtle);
+}
+.rep-date-col { display: grid; gap: 2px; }
+.rep-date-col span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+.rep-date-col strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-ink);
+}
+.rep-date-arrow { font-size: 14px; font-weight: 800; color: var(--ds-muted); }
+</style>

@@ -12,6 +12,22 @@ use Models\RaporModel;
 $body = mobileApiBoot('Reports', true);
 $method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 
+function mobileIsReportFuture(array $r): bool
+{
+    $abittar = trim((string) ($r['ABITTAR'] ?? ''));
+    if ($abittar === '' || $abittar === '0001-01-01') {
+        return true;
+    }
+    try {
+        $raporBitis = new DateTime($abittar);
+        $raporBitis->setTime(0, 0, 0);
+        $bugun = new DateTime('today');
+        return $raporBitis >= $bugun;
+    } catch (Throwable $e) {
+        return true;
+    }
+}
+
 try {
     $db = Database::getInstance()->getConnection();
     $isyeriId = (int) $_SESSION['isyeri_id'];
@@ -52,6 +68,7 @@ try {
                     'bitis' => (string) ($r['ABITTAR'] ?? $r['ISBASKONTTAR'] ?? ''),
                     'ise_baslama' => (string) ($r['ISBASKONTTAR'] ?? ''),
                     'rapor_durumu' => (string) ($r['RAPORDURUMU'] ?? ''),
+                    'can_approve' => !mobileIsReportFuture($r),
                     'raw' => $r,
                 ];
             }
@@ -148,6 +165,10 @@ try {
 
         if ($medulaId === '' || $tc === '' || $bitisStr === '') {
             mobileJson(['success' => false, 'message' => 'Eksik rapor bilgisi gönderildi.'], 422);
+        }
+
+        if (mobileIsReportFuture($rapor)) {
+            mobileJson(['success' => false, 'message' => 'Rapor bitiş tarihi henüz gelmediği veya belirsiz olduğu için onaylanamaz.'], 422);
         }
 
         $vakaMap = ['İŞ KAZASI' => 1, 'MESLEK HASTALIK' => 2, 'HASTALIK' => 3, 'ANALIK' => 4];
